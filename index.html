@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STP, RSTP és EtherChannel Kvíz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+.question{
+    background:#334155;
+    padding:18px;
+    margin-bottom:25px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.question h3{
+    margin-top:0;
+}
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:14px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.correct{
+    color:#22c55e;
+}
+
+.wrong{
+    color:#ef4444;
+}
+
+.feedback{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+code{
+    background:#0f172a;
+    color:#facc15;
+    padding:2px 6px;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>STP, RSTP és EtherChannel Kvíz</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<h3>1. Mi a Spanning Tree Protocol fő célja?</h3>
+
+<label><input type="radio" name="q1" value="a">
+Layer2 loopok megelőzése</label><br>
+
+<label><input type="radio" name="q1" value="b">
+IP-címek kiosztása redundáns hálózatban</label><br>
+
+<label><input type="radio" name="q1" value="c">
+VLAN-ok automatikus létrehozása</label>
+</div>
+
+<div class="question">
+<h3>2. Mi történhet hálózati loop esetén?</h3>
+
+<label><input type="radio" name="q2" value="a">
+Broadcast storm és MAC tábla instabilitás</label><br>
+
+<label><input type="radio" name="q2" value="b">
+A switch automatikusan routerré alakul</label><br>
+
+<label><input type="radio" name="q2" value="c">
+A VLAN trunk kapcsolat access módba vált</label>
+</div>
+
+<div class="question">
+<h3>3. Mit jelent a BPDU?</h3>
+
+<label><input type="radio" name="q3" value="a">
+Bridge Protocol Data Unit</label><br>
+
+<label><input type="radio" name="q3" value="b">
+Broadcast Packet Distribution Utility</label><br>
+
+<label><input type="radio" name="q3" value="c">
+Backup Port Detection Unit</label>
+</div>
+
+<div class="question">
+<h3>4. Hogyan választódik ki a Root Bridge?</h3>
+
+<label><input type="radio" name="q4" value="a">
+A legkisebb Bridge ID alapján</label><br>
+
+<label><input type="radio" name="q4" value="b">
+A legnagyobb MAC-cím alapján</label><br>
+
+<label><input type="radio" name="q4" value="c">
+A legtöbb porttal rendelkező switch lesz</label>
+</div>
+
+<div class="question">
+<h3>5. Miből áll a Bridge ID?</h3>
+
+<label><input type="radio" name="q5" value="a">
+Priority és MAC cím</label><br>
+
+<label><input type="radio" name="q5" value="b">
+Hostname és VLAN ID</label><br>
+
+<label><input type="radio" name="q5" value="c">
+IP-cím és portszám</label>
+</div>
+
+<div class="question">
+<h3>6. Mi a Root Port?</h3>
+
+<label><input type="radio" name="q6" value="a">
+A root bridge felé vezető legjobb port</label><br>
+
+<label><input type="radio" name="q6" value="b">
+A trunk portok közül a leglassabb</label><br>
+
+<label><input type="radio" name="q6" value="c">
+Az a port, amely BPDU-t tilt</label>
+</div>
+
+<div class="question">
+<h3>7. Mi történik a redundáns kapcsolattal STP esetén?</h3>
+
+<label><input type="radio" name="q7" value="a">
+Blokkolt állapotba kerülhet</label><br>
+
+<label><input type="radio" name="q7" value="b">
+Automatikusan EtherChannel lesz belőle</label><br>
+
+<label><input type="radio" name="q7" value="c">
+Layer3 kapcsolattá alakul</label>
+</div>
+
+<div class="question">
+<h3>8. Melyik STP állapot nem továbbít forgalmat?</h3>
+
+<label><input type="radio" name="q8" value="a">
+Blocking</label><br>
+
+<label><input type="radio" name="q8" value="b">
+Learning</label><br>
+
+<label><input type="radio" name="q8" value="c">
+Forwarding</label>
+</div>
+
+<div class="question">
+<h3>9. Mi az RSTP egyik fő előnye?</h3>
+
+<label><input type="radio" name="q9" value="a">
+Gyorsabb konvergencia</label><br>
+
+<label><input type="radio" name="q9" value="b">
+Kevesebb VLAN támogatás</label><br>
+
+<label><input type="radio" name="q9" value="c">
+Kizárólag Cisco eszközökön működik</label>
+</div>
+
+<div class="question">
+<h3>10. Melyik szabvány az RSTP?</h3>
+
+<label><input type="radio" name="q10" value="a">
+IEEE 802.1w</label><br>
+
+<label><input type="radio" name="q10" value="b">
+IEEE 802.3ad</label><br>
+
+<label><input type="radio" name="q10" value="c">
+IEEE 802.11ax</label>
+</div>
+
+<div class="question">
+<h3>11. Mi az Edge Port Cisco megfelelője?</h3>
+
+<label><input type="radio" name="q11" value="a">
+PortFast</label><br>
+
+<label><input type="radio" name="q11" value="b">
+EtherChannel</label><br>
+
+<label><input type="radio" name="q11" value="c">
+UDLD</label>
+</div>
+
+<div class="question">
+<h3>12. Mire szolgál a BPDU Guard?</h3>
+
+<label><input type="radio" name="q12" value="a">
+Védi az Edge Portot jogosulatlan switch ellen</label><br>
+
+<label><input type="radio" name="q12" value="b">
+Növeli az EtherChannel sávszélességét</label><br>
+
+<label><input type="radio" name="q12" value="c">
+Titkosítja a BPDU kereteket</label>
+</div>
+
+<div class="question">
+<h3>13. Mi az MSTP egyik előnye?</h3>
+
+<label><input type="radio" name="q13" value="a">
+Több VLAN kezelése kevesebb spanning tree példánnyal</label><br>
+
+<label><input type="radio" name="q13" value="b">
+Minden VLAN automatikusan külön root bridge-et kap</label><br>
+
+<label><input type="radio" name="q13" value="c">
+Megszünteti az összes trunk kapcsolatot</label>
+</div>
+
+<div class="question">
+<h3>14. Mi szükséges ahhoz, hogy az MST régió azonos legyen?</h3>
+
+<label><input type="radio" name="q14" value="a">
+Azonos régiónév, revision és VLAN mapping</label><br>
+
+<label><input type="radio" name="q14" value="b">
+Azonos IP-cím és gateway</label><br>
+
+<label><input type="radio" name="q14" value="c">
+Azonos switch modell</label>
+</div>
+
+<div class="question">
+<h3>15. Mi az EtherChannel célja?</h3>
+
+<label><input type="radio" name="q15" value="a">
+Több fizikai kapcsolat logikai egyesítése</label><br>
+
+<label><input type="radio" name="q15" value="b">
+Külön VLAN létrehozása minden interfészhez</label><br>
+
+<label><input type="radio" name="q15" value="c">
+STP teljes kikapcsolása</label>
+</div>
+
+<div class="question">
+<h3>16. Melyik szabványos EtherChannel protokoll?</h3>
+
+<label><input type="radio" name="q16" value="a">
+LACP</label><br>
+
+<label><input type="radio" name="q16" value="b">
+PAgP</label><br>
+
+<label><input type="radio" name="q16" value="c">
+VTP</label>
+</div>
+
+<div class="question">
+<h3>17. Melyik LACP mód kombináció NEM működik?</h3>
+
+<label><input type="radio" name="q17" value="a">
+Passive - Passive</label><br>
+
+<label><input type="radio" name="q17" value="b">
+Active - Passive</label><br>
+
+<label><input type="radio" name="q17" value="c">
+Active - Active</label>
+</div>
+
+<div class="question">
+<h3>18. Mit jelent a <code>show etherchannel summary</code> kimenetében a „P” jelölés?</h3>
+
+<label><input type="radio" name="q18" value="a">
+A port aktív az EtherChannelben</label><br>
+
+<label><input type="radio" name="q18" value="b">
+A port passzív módú</label><br>
+
+<label><input type="radio" name="q18" value="c">
+A port protected státuszú</label>
+</div>
+
+<div class="question">
+<h3>19. Hogyan kezeli az STP az EtherChannelt?</h3>
+
+<label><input type="radio" name="q19" value="a">
+Egyetlen logikai kapcsolatként</label><br>
+
+<label><input type="radio" name="q19" value="b">
+Minden linket külön blokkol</label><br>
+
+<label><input type="radio" name="q19" value="c">
+Nem támogatja az EtherChannelt</label>
+</div>
+
+<div class="question">
+<h3>20. Melyik parancs állítja be az elsődleges root bridge-et?</h3>
+
+<label><input type="radio" name="q20" value="a">
+spanning-tree vlan 1 root primary</label><br>
+
+<label><input type="radio" name="q20" value="b">
+switchport mode trunk</label><br>
+
+<label><input type="radio" name="q20" value="c">
+channel-group 1 mode active</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kvíz kiértékelése</button>
+
+<div class="result" id="result"></div>
+
+</form>
+
+</div>
+
+<script>
+
+function checkQuiz(){
+
+const answers = {
+
+q1:{correct:"a",text:"Layer2 loopok megelőzése"},
+q2:{correct:"a",text:"Broadcast storm és MAC tábla instabilitás"},
+q3:{correct:"a",text:"Bridge Protocol Data Unit"},
+q4:{correct:"a",text:"A legkisebb Bridge ID alapján"},
+q5:{correct:"a",text:"Priority és MAC cím"},
+q6:{correct:"a",text:"A root bridge felé vezető legjobb port"},
+q7:{correct:"a",text:"Blokkolt állapotba kerülhet"},
+q8:{correct:"a",text:"Blocking"},
+q9:{correct:"a",text:"Gyorsabb konvergencia"},
+q10:{correct:"a",text:"IEEE 802.1w"},
+q11:{correct:"a",text:"PortFast"},
+q12:{correct:"a",text:"Védi az Edge Portot jogosulatlan switch ellen"},
+q13:{correct:"a",text:"Több VLAN kezelése kevesebb spanning tree példánnyal"},
+q14:{correct:"a",text:"Azonos régiónév, revision és VLAN mapping"},
+q15:{correct:"a",text:"Több fizikai kapcsolat logikai egyesítése"},
+q16:{correct:"a",text:"LACP"},
+q17:{correct:"a",text:"Passive - Passive"},
+q18:{correct:"a",text:"A port aktív az EtherChannelben"},
+q19:{correct:"a",text:"Egyetlen logikai kapcsolatként"},
+q20:{correct:"a",text:"spanning-tree vlan 1 root primary"}
+
+};
+
+let score = 0;
+
+document.querySelectorAll(".feedback").forEach(el => el.remove());
+
+document.querySelectorAll(".question").forEach(q => {
+q.style.border = "none";
+});
+
+for(let q in answers){
+
+let selected = document.querySelector(`input[name="${q}"]:checked`);
+let firstInput = document.querySelector(`input[name="${q}"]`);
+
+if(!firstInput) continue;
+
+let questionDiv = firstInput.closest(".question");
+
+if(selected && selected.value === answers[q].correct){
+
+score++;
+
+questionDiv.style.border = "3px solid #22c55e";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#22c55e";
+feedback.innerHTML = "✔ Helyes válasz!";
+questionDiv.appendChild(feedback);
+
+}else{
+
+questionDiv.style.border = "3px solid #ef4444";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#ef4444";
+feedback.innerHTML = `✖ Helyes válasz: <b>${answers[q].text}</b>`;
+questionDiv.appendChild(feedback);
+
+}
+
+}
+
+const result = document.getElementById("result");
+
+result.innerHTML = `Eredmény: ${score} / 20`;
+
+if(score >= 17){
+
+result.className = "result correct";
+result.innerHTML += "<br>Kiváló! A spanning tree túlélte az emberiség kábelezési szokásait.";
+
+}else if(score >= 10){
+
+result.className = "result";
+result.innerHTML += "<br>Nem rossz. A switch-ek még nem kezdtek broadcast vihart generálni.";
+
+}else{
+
+result.className = "result wrong";
+result.innerHTML += "<br>A MAC tábla vibrál, a CPU 100%-on ég, és valaki biztosan kikapcsolta az STP-t „tesztelésből”.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
